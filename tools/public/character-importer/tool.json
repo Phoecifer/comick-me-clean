@@ -1,0 +1,90 @@
+{
+  "name": "AniList Character Importer",
+  "summary": "Fetch manga characters from AniList and submit reviewed character requests to ComicK.",
+  "reset": { "files": ["data/characters.txt", "data/characters.json"], "folders": ["data/images"] },
+  "scripts": [
+    {
+      "id": "fetch",
+      "file": "fetch_characters.py",
+      "title": "Fetch from AniList",
+      "summary": "Resolves a ComicK manga and fetches matching characters from AniList.",
+      "needsCookie": true,
+      "fields": [
+        {
+          "flag": "--title",
+          "type": "text",
+          "label": "ComicK manga URL",
+          "placeholder": "https://comick.dev/comic/02-one-piece",
+          "hint": "Paste the ComicK comic link, a manga slug, or search by manga title."
+        },
+        {
+          "flag": "--source-query",
+          "type": "text",
+          "label": "AniList manga URL (optional)",
+          "placeholder": "https://anilist.co/manga/30013/One-Piece",
+          "hint": "Use this to target an exact AniList manga."
+        },
+        {
+          "flag": "--no-images",
+          "type": "bool",
+          "label": "Skip downloading character portraits",
+          "hint": "Keep remote image URLs instead of downloading portrait images locally."
+        }
+      ]
+    },
+    {
+      "id": "upload",
+      "file": "upload_characters.py",
+      "title": "Upload characters to ComicK",
+      "summary": "Uploads the fetched portraits and characters to ComicK (/catalog-entity-requests).",
+      "needsCookie": true,
+      "fields": [
+        {
+          "flag": "--slug",
+          "type": "text",
+          "label": "Comic (optional if already fetched)",
+          "prefix": "comick.dev/comic/",
+          "slugFrom": ["comic"],
+          "placeholder": "leave blank to use the title fetched in Step 1",
+          "hint": "Optional override for the target ComicK manga title."
+        },
+        {
+          "flag": "--limit",
+          "type": "text",
+          "label": "Max characters to upload (optional)",
+          "placeholder": "leave blank to upload all",
+          "hint": "For example, 10 to upload only the top 10 characters."
+        },
+        {
+          "flag": "--number",
+          "type": "text",
+          "label": "Only upload character # (optional)",
+          "placeholder": "e.g. 54 or 54, 59",
+          "hint": "Upload only the character(s) with this number from Step 3. Do not combine with max characters or character name."
+        },
+        {
+          "flag": "--character",
+          "type": "text",
+          "label": "Only upload this character (optional)",
+          "placeholder": "e.g. Anna",
+          "hint": "Enter an exact character name to retry only that character. Do not combine with the max-character limit."
+        },
+        {
+          "flag": "--yes",
+          "type": "bool",
+          "label": "Skip upload confirmation",
+          "hint": "Upload without asking in the console."
+        }
+      ]
+    }
+  ],
+  "files": [
+    { "path": "data/characters.txt", "label": "Fetched characters", "hint": "Use Edit character to change its details, or remove it from the preview before upload." },
+    { "path": "data/characters.json", "label": "Character metadata", "hint": "Structured source, title and character metadata saved by Fetch characters." }
+  ],
+  "steps": [
+    { "id": "fetch", "title": "Fetch characters", "script": "fetch", "produces": "review" },
+    { "id": "review", "title": "Preview and review characters", "file": "data/characters.txt", "view": "character-preview" },
+    { "id": "upload", "title": "Upload characters to ComicK", "script": "upload", "needs": "review" }
+  ]
+}

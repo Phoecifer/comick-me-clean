@@ -1,0 +1,31 @@
+{
+  "name": "Duplicate Cleaner",
+  "summary": "Find duplicate chapters or anime episodes on ComicK, choose whether to keep old or new entries, and delete duplicates.",
+  "scripts": [
+    {
+      "id": "clean",
+      "file": "clean_duplicates.py",
+      "title": "Scan and clean duplicates",
+      "summary": "Scans a comic or anime for duplicates, lists them in the console, and asks whether to keep old or new entries before deleting.",
+      "needsCookie": true,
+      "fields": [
+        {
+          "flag": "--slug",
+          "type": "text",
+          "label": "Comic or Anime",
+          "prefix": "comick.dev/comic/",
+          "slugFrom": ["comic", "anime"],
+          "placeholder": "search by title or paste a ComicK link",
+          "hint": "Search for a manga, manhwa, manhua, or anime, or paste its ComicK link/slug."
+        },
+        {
+          "flag": "--keep",
+          "type": "select",
+          "label": "Which entry to keep",
+          "options": ["oldest", "newest"],
+          "hint": "Keep the oldest or newest upload in each duplicate group."
+        }
+      ]
+    }
+  ]
+}

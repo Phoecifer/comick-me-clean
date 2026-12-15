@@ -1,0 +1,136 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+   Copyright (C) 2026  */
+
+.controls {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+}
+
+.tab {
+  padding: 0.25rem 0.25rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms, color 120ms;
+}
+
+.tab:hover {
+  color: var(--foreground-strong);
+}
+
+.tabActive {
+  background: var(--surface-raised);
+  color: var(--foreground-strong);
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.65rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 2rem;
+  padding: 0 1.75rem 0 1.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+
+.searchInput::placeholder {
+  color: var(--muted-foreground);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--ring);
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 2px rgb(194 65 39 / 0.14);
+}
+
+.searchClear {
+  position: absolute;
+  right: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.searchClear:hover {
+  background: var(--accent);
+  color: var(--foreground-strong);
+}
+
+.noMatch {
+  margin: 0.5rem 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+}
+
+.legalLink {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: color 120ms;
+}
+
+.legalLink:hover {
+  color: var(--foreground-strong);
+}
+
+.legalCurrent,
+.legalCurrent:hover {
+  color: var(--foreground-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+  text-underline-offset: 0.25em;
+}
+
+.credit {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.credit a {
+  font-weight: 600;
+}
