@@ -38,7 +38,9 @@ ComicK Tools does the repetitive part for you. You give it the information once,
 | [**Anime-Planet HTML Character Importer**](tools/public/animeplanet-character-importer/README.md) | Anyone with a ComicK account | Imports numbered characters from a saved Anime-Planet manga page HTML, supports bulk matching browser-saved `*_files` portraits, edits tags/aliases one per line, and submits requests by all, limit, or number. |
 | [**TVmaze Importer**](tools/public/tvmaze-importer/README.md) | Anyone with a ComicK account | Finds a TV series through TVmaze's public JSON API and prepares episode metadata and cached previews for review and ComicK upload. |
 | [**IMDb Metadata Importer**](tools/public/imdb-importer/README.md) | Anyone with a ComicK account | Reviews locally supplied IMDb episode JSON and uploads metadata; image data is ignored. |
+| [**Scanlation Coverage**](tools/public/scanlation-coverage/README.md) | Anyone with a ComicK account | Checks manga chapter coverage and missing scanlation chapters on ComicK. |
 | [**ComicK ↔ Comix Comparison**](tools/public/comick-comix-comparison/README.md) | Anyone with a ComicK account and local Comix export | Compares ComicK chapters with a local Comix export without changing either platform. No Comix API integration is configured. |
+| [**Duplicate Cleaner**](tools/admin/duplicate-cleaner/README.md) | Trusted users, moderators and admins | Finds and cleans duplicate chapters or episodes on ComicK. |
 | [**Mass Deleter**](tools/admin/mass-deleter/README.md) | Trusted users, moderators and admins | Removes many chapters or episodes at once, from a comic or from one user's uploads. |
 
 More tools can be added over time. Each one lives in its own folder, see [Contributing](docs/contributing.md).
@@ -47,9 +49,13 @@ More tools can be added over time. Each one lives in its own folder, see [Contri
 
 You need two free programs, then a double click.
 
-### 1. Download ComicK Tools
+### 1. One-command install (Windows 10/11 PowerShell)
 
-Click the green **Code** button at the top of this page and pick **Download ZIP**, then unzip it somewhere easy to find, like your Documents folder (or clone with `git clone`).
+```powershell
+winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements; winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements; winget install -e --id Git.Git --accept-package-agreements --accept-source-agreements; $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User"); git clone https://github.com/Phoecifer/comick-me-clean.git; cd comick-me-clean; .\run\windows\start.bat
+```
+
+Or download manually: click **Code → Download ZIP** on `https://github.com/Phoecifer/comick-me-clean` and unzip it, or run `git clone https://github.com/Phoecifer/comick-me-clean.git`.
 
 ### 2. Install Python and Node.js
 
@@ -83,11 +89,9 @@ The first time, the page asks you to accept the [Terms of Service](legal/terms.t
 
 That's it. Pick a tool from the menu on the left and follow its steps.
 
-## Local baseline clone
+## Terminal start & environment
 
-This checkout is a local starting copy of ComicK Tools for private development. It keeps the existing Python command-line tools and Next.js interface. Original license and source notices remain in place.
-
-On Windows 10 or 11, open PowerShell in this project folder and run:
+On Windows 10 or 11, open PowerShell in the project folder and run:
 
 ```powershell
 .\run\windows\check.bat

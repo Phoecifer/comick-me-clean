@@ -44,7 +44,7 @@ TIMEOUT = 30
 # mass deleter tags its reasons, and the UI shows it there too.
 MODERATOR_NOTE = os.environ.get(
     "COMICK_TOOLS_IMPORTER_NOTE",
-    "Auto Uploaded using ComicK Crunchyroll Importer. (https://github.com/Phoecifer/comick-me)",
+    "Auto Uploaded using ComicK Crunchyroll Importer. (https://github.com/Phoecifer/comick-me-clean)",
 )
 MAX_NOTE = 2000
 

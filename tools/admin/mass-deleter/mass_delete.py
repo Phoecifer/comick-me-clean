@@ -35,7 +35,7 @@ WHOAMI_PATH = "/v2.0/sessions/whoami"
 ALLOWED_ROLES = ("trusted", "moderator", "admin")
 # Appended to every reason so reviewers and the audit log can tell these
 # came from a script, and where to find it.
-REASON_SUFFIX = "Mass deleted by ComicK MassDeleter. (https://github.com/Phoecifer/comick-me)"
+REASON_SUFFIX = "Mass deleted by ComicK MassDeleter. (https://github.com/Phoecifer/comick-me-clean)"
 MAX_REASON = 500
 CONFIRM_WORD = "DELETE"
 

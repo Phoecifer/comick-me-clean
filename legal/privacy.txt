@@ -198,7 +198,7 @@ connect will always list every service they use.
 13. Contact
 
 For questions about this policy, open an issue at
-https://github.com/Phoecifer/comick-me. For questions about your
+https://github.com/Phoecifer/comick-me-clean. For questions about your
 ComicK account or the data ComicK holds about you, contact ComicK.
 
 Also read our Terms of Service in legal/terms.txt.

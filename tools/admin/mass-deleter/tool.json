@@ -49,7 +49,7 @@
           "label": "Reason",
           "multiline": true,
           "maxLength": 500,
-          "appended": "Mass deleted by ComicK MassDeleter. (https://github.com/Phoecifer/comick-me)",
+          "appended": "Mass deleted by ComicK MassDeleter. (https://github.com/Phoecifer/comick-me-clean)",
           "placeholder": "Why these are being deleted",
           "hint": "Reviewers and the audit log see this."
         },

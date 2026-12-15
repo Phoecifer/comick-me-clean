@@ -52,7 +52,7 @@ It asks for everything it needs. Working from a comic:
     ...
 
   ? Reason for deleting: Duplicate uploads, Alpha Scans already has these
-    Reason sent: Duplicate uploads, Alpha Scans already has these. Mass deleted by ComicK MassDeleter. https://github.com/Phoecifer/comick-me)
+    Reason sent: Duplicate uploads, Alpha Scans already has these. Mass deleted by ComicK MassDeleter. https://github.com/Phoecifer/comick-me-clean)
 
   ? This can't be undone. Type DELETE to delete 10 chapters: DELETE
   ✓ Ch 3     en  Beta Team  en003b  412 ms
@@ -107,7 +107,7 @@ python tools/admin/mass-deleter/mass_delete.py --user=https://comick.dev/user/<i
    - From a user: pages through `/chapter/uploaded?user_id={id}` until a page comes back empty, the same list their profile shows. Chapters already marked `REMOVED` or `removed_and_deleted` are skipped.
 4. **Narrows it down** by group (comic chapters), by language and comic (user uploads), and by number. Ranges include decimals, so `12-13` also picks `12.5`. Chapters without a number only get picked by `all`.
 5. **Checks permission for each one** with `GET /{chapter|episode}/{hid}/manage_permissions`. Anything without `can_delete: true` is listed and left out.
-6. **Shows the full list** (number, volume or type, language or air date, group or title, hid) and asks for a reason. The reason has `Mass deleted by ComicK MassDeleter. (https://github.com/Phoecifer/comick-me)` added to the end, and the whole thing has to fit in 500 characters.
+6. **Shows the full list** (number, volume or type, language or air date, group or title, hid) and asks for a reason. The reason has `Mass deleted by ComicK MassDeleter. (https://github.com/Phoecifer/comick-me-clean)` added to the end, and the whole thing has to fit in 500 characters.
 7. **Waits for `DELETE`** typed exactly. Anything else cancels.
 8. **Deletes** with `DELETE /{chapter|episode}/{hid}`, printing a line per item as it finishes.
 

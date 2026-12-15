@@ -42,7 +42,7 @@
           "label": "Moderator note",
           "multiline": true,
           "maxLength": 2000,
-          "appended": "Auto Uploaded using ComicK Crunchyroll Importer. (https://github.com/Phoecifer/comick-me)",
+          "appended": "Auto Uploaded using ComicK Crunchyroll Importer. (https://github.com/Phoecifer/comick-me-clean)",
           "placeholder": "Anything reviewers should know about this batch",
           "hint": "Only sent in review mode."
         },
